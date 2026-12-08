@@ -7,7 +7,8 @@
 
 @if (store.orders().length > 0) {
   <p class="mb-4 text-sm text-slate-500">
-    {{ store.orders().length }} pedidos · Total vendido:
+    {{ store.orders().length }} {{ store.orders().length === 1 ? 'pedido' : 'pedidos' }} ·
+    {{ auth.isAdmin() ? 'Total vendido' : 'Total comprado' }}:
     <strong>{{ store.totalSold() | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}</strong>
   </p>
 }
