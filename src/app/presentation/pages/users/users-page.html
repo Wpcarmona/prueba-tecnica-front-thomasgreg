@@ -1,0 +1,60 @@
+<div class="mb-4 flex items-center justify-between">
+  <h1 class="text-2xl font-semibold">Usuarios</h1>
+  @if (!formOpen()) {
+    <button type="button" class="btn-primary" (click)="openForm(null)">Nuevo usuario</button>
+  }
+</div>
+
+<app-alert [message]="store.error()" />
+
+@if (formOpen()) {
+  <app-user-form [user]="selected()" (saved)="save($event)" (cancelled)="closeForm()" />
+}
+
+<div class="card overflow-x-auto">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Correo</th>
+        <th>Rol</th>
+        <th>Estado</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (user of store.users(); track user.id) {
+        <tr>
+          <td class="font-medium">{{ user.name }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.role === 'ADMIN' ? 'Administrador' : 'Cliente' }}</td>
+          <td>
+            <span
+              class="badge"
+              [class]="user.active ? 'bg-green-100 text-green-700' : 'bg-slate-200 text-slate-600'"
+            >
+              {{ user.active ? 'Activo' : 'Inactivo' }}
+            </span>
+          </td>
+          <td class="space-x-2 text-right">
+            <button type="button" class="btn-secondary" (click)="openForm(user)">Editar</button>
+            <button
+              type="button"
+              class="btn-danger"
+              [disabled]="isCurrentUser(user)"
+              (click)="remove(user)"
+            >
+              Eliminar
+            </button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="5" class="py-6 text-center text-slate-500">
+            {{ store.loading() ? 'Cargando...' : 'No hay usuarios' }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

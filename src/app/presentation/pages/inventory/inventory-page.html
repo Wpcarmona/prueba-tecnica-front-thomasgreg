@@ -1,0 +1,47 @@
+<h1 class="mb-4 text-2xl font-semibold">Inventario</h1>
+
+<app-alert [message]="store.error()" />
+
+<div class="card overflow-x-auto">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Producto</th>
+        <th class="w-40">Existencias</th>
+        <th class="w-28"></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of store.items(); track item.productId) {
+        <tr>
+          <td class="font-medium">{{ item.productName }}</td>
+          <td>
+            <input
+              type="number"
+              min="0"
+              class="input"
+              [value]="quantityOf(item)"
+              (input)="edit(item, $event)"
+            />
+          </td>
+          <td class="text-right">
+            <button
+              type="button"
+              class="btn-primary"
+              [disabled]="!isDirty(item) || store.loading()"
+              (click)="save(item)"
+            >
+              Guardar
+            </button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="3" class="py-6 text-center text-slate-500">
+            {{ store.loading() ? 'Cargando...' : 'No hay inventario' }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

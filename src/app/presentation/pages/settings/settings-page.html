@@ -1,0 +1,24 @@
+<h1 class="mb-4 text-2xl font-semibold">Descuentos</h1>
+
+<app-alert [message]="store.error()" />
+<app-alert type="success" [message]="saved() ? 'Rango de descuento guardado' : null" />
+
+<form (submit)="onSubmit($event)" novalidate class="card max-w-xl space-y-4">
+  <p class="text-sm text-slate-600">
+    Los pedidos registrados dentro de este rango reciben un 10% de descuento.
+  </p>
+
+  <div>
+    <label class="label" for="startsAt">Inicio</label>
+    <input id="startsAt" type="datetime-local" class="input" [formField]="windowForm.startsAt" />
+    <app-field-error [field]="windowForm.startsAt" />
+  </div>
+
+  <div>
+    <label class="label" for="endsAt">Fin</label>
+    <input id="endsAt" type="datetime-local" class="input" [formField]="windowForm.endsAt" />
+    <app-field-error [field]="windowForm.endsAt" />
+  </div>
+
+  <button type="submit" class="btn-primary" [disabled]="store.loading()">Guardar</button>
+</form>

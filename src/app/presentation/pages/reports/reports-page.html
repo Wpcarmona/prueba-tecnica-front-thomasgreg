@@ -1,0 +1,73 @@
+<h1 class="mb-4 text-2xl font-semibold">Reportes</h1>
+
+<app-alert [message]="store.error()" />
+
+<div class="grid gap-6 lg:grid-cols-2">
+  <section class="card">
+    <h2 class="mb-3 font-semibold">Top 5 productos más vendidos</h2>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Unidades</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of store.topSelling(); track item.productId) {
+          <tr>
+            <td>{{ item.productName }}</td>
+            <td>{{ item.unitsSold }}</td>
+          </tr>
+        } @empty {
+          <tr><td colspan="2" class="text-center text-slate-500">Sin datos</td></tr>
+        }
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2 class="mb-3 font-semibold">Top 5 clientes frecuentes</h2>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Cliente</th>
+          <th>Pedidos</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (customer of store.frequentCustomers(); track customer.customerId) {
+          <tr>
+            <td>{{ customer.customerName }}</td>
+            <td>{{ customer.ordersCount }}</td>
+          </tr>
+        } @empty {
+          <tr><td colspan="2" class="text-center text-slate-500">Sin datos</td></tr>
+        }
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card lg:col-span-2">
+    <h2 class="mb-3 font-semibold">Productos activos ({{ store.activeProducts().length }})</h2>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Categoría</th>
+          <th>Precio</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (product of store.activeProducts(); track product.id) {
+          <tr>
+            <td>{{ product.name }}</td>
+            <td>{{ product.category }}</td>
+            <td>{{ product.price | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}</td>
+          </tr>
+        } @empty {
+          <tr><td colspan="3" class="text-center text-slate-500">Sin datos</td></tr>
+        }
+      </tbody>
+    </table>
+  </section>
+</div>

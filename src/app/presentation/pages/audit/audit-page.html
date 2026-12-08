@@ -1,0 +1,32 @@
+<h1 class="mb-4 text-2xl font-semibold">Auditoría</h1>
+
+<app-alert [message]="store.error()" />
+
+<div class="card overflow-x-auto">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>Usuario</th>
+        <th>Acción</th>
+        <th>Entidad</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (entry of store.entries(); track entry.id) {
+        <tr>
+          <td>{{ entry.createdAt | date: 'medium' }}</td>
+          <td>{{ entry.actor }}</td>
+          <td>{{ entry.action }}</td>
+          <td>{{ entry.entity }} @if (entry.entityId) { #{{ entry.entityId }} }</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="4" class="py-6 text-center text-slate-500">
+            {{ store.loading() ? 'Cargando...' : 'No hay registros' }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

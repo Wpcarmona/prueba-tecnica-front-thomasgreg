@@ -1,0 +1,76 @@
+<div class="mb-4 flex items-center justify-between">
+  <h1 class="text-2xl font-semibold">Productos</h1>
+  @if (auth.isAdmin() && !formOpen()) {
+    <button type="button" class="btn-primary" (click)="openForm(null)">Nuevo producto</button>
+  }
+</div>
+
+<app-alert [message]="store.error()" />
+
+@if (formOpen()) {
+  <app-product-form [product]="selected()" (saved)="save($event)" (cancelled)="closeForm()" />
+}
+
+<form (submit)="search($event)" class="card mb-6 grid gap-3 sm:grid-cols-5">
+  <input type="text" class="input" placeholder="Nombre" [formField]="filterForm.name" />
+  <input type="text" class="input" placeholder="Categoría" [formField]="filterForm.category" />
+  <input type="number" class="input" placeholder="Precio mín." [formField]="filterForm.minPrice" />
+  <input type="number" class="input" placeholder="Precio máx." [formField]="filterForm.maxPrice" />
+  <label class="flex items-center gap-2 text-sm">
+    <input type="checkbox" [formField]="filterForm.onlyActive" />
+    Solo activos
+  </label>
+
+  <div class="flex gap-2 sm:col-span-5">
+    <button type="submit" class="btn-primary">Buscar</button>
+    <button type="button" class="btn-secondary" (click)="clearFilters()">Limpiar</button>
+  </div>
+</form>
+
+<div class="card overflow-x-auto">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Categoría</th>
+        <th>Precio</th>
+        <th>Estado</th>
+        @if (auth.isAdmin()) {
+          <th></th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (product of store.products(); track product.id) {
+        <tr>
+          <td>
+            <div class="font-medium">{{ product.name }}</div>
+            <div class="text-xs text-slate-500">{{ product.description }}</div>
+          </td>
+          <td>{{ product.category }}</td>
+          <td>{{ product.price | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}</td>
+          <td>
+            <span
+              class="badge"
+              [class]="product.active ? 'bg-green-100 text-green-700' : 'bg-slate-200 text-slate-600'"
+            >
+              {{ product.active ? 'Activo' : 'Inactivo' }}
+            </span>
+          </td>
+          @if (auth.isAdmin()) {
+            <td class="space-x-2 text-right">
+              <button type="button" class="btn-secondary" (click)="openForm(product)">Editar</button>
+              <button type="button" class="btn-danger" (click)="remove(product)">Eliminar</button>
+            </td>
+          }
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="5" class="py-6 text-center text-slate-500">
+            {{ store.loading() ? 'Cargando...' : 'No hay productos para mostrar' }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

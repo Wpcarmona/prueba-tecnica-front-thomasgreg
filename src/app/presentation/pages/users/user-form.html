@@ -1,0 +1,44 @@
+<form (submit)="onSubmit($event)" novalidate class="card mb-6 grid gap-4 sm:grid-cols-2">
+  <h2 class="text-lg font-semibold sm:col-span-2">
+    {{ user() ? 'Editar usuario' : 'Nuevo usuario' }}
+  </h2>
+
+  <div>
+    <label class="label" for="name">Nombre</label>
+    <input id="name" type="text" class="input" [formField]="userForm.name" />
+    <app-field-error [field]="userForm.name" />
+  </div>
+
+  <div>
+    <label class="label" for="email">Correo</label>
+    <input id="email" type="email" class="input" [formField]="userForm.email" />
+    <app-field-error [field]="userForm.email" />
+  </div>
+
+  <div>
+    <label class="label" for="password">
+      Contraseña @if (user()) { <span class="font-normal text-slate-400">(opcional)</span> }
+    </label>
+    <input id="password" type="password" class="input" [formField]="userForm.password" />
+    <app-field-error [field]="userForm.password" />
+  </div>
+
+  <div>
+    <label class="label" for="role">Rol</label>
+    <select id="role" class="input" [formField]="userForm.role">
+      @for (role of roles; track role.value) {
+        <option [value]="role.value">{{ role.label }}</option>
+      }
+    </select>
+  </div>
+
+  <label class="flex items-center gap-2 text-sm">
+    <input type="checkbox" [formField]="userForm.active" />
+    Usuario activo
+  </label>
+
+  <div class="flex justify-end gap-2 sm:col-span-2">
+    <button type="button" class="btn-secondary" (click)="cancelled.emit()">Cancelar</button>
+    <button type="submit" class="btn-primary">Guardar</button>
+  </div>
+</form>
